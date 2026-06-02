@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N.C. BEVERAGE & FOOD EOOD | Premium Wholesale Trade</title>
+    <meta name="description" content="Leading merchant wholesalers of grocery and related products, beverages, and nondurable goods in Sofia, Bulgaria.">
+    <style>
+        /* DESIGN SYSTEM: FLUID LIQUID & FRESH PRODUCE */
+        :root {
+            --water-deep: #0F2027;      /* Very dark blue */
+            --water-mid: #203A43;
+            --water-light: #2C5364;     /* Muted teal */
+            --fresh-green: #10B981;     /* Vibrant food green */
+            --bg-light: #F8FAFC;        /* Clean slate background */
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --white: #FFFFFF;
+            
+            --font-display: 'Outfit', -apple-system, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- FLUID BACKGROUND ANIMATIONS --- */
+        .fluid-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--water-deep), var(--water-light));
+        }
+
+        .liquid-blob {
+            position: absolute;
+            filter: blur(60px);
+            opacity: 0.6;
+            animation: flow 15s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            top: -10%; left: -10%;
+            width: 50vw; height: 50vw;
+            background: var(--fresh-green);
+        }
+
+        .blob-2 {
+            bottom: -20%; right: -10%;
+            width: 60vw; height: 60vw;
+            background: #3B82F6; /* Bright water blue */
+            animation-direction: alternate-reverse;
+            animation-duration: 20s;
+        }
+
+        @keyframes flow {
+            0% { transform: translate(0, 0) scale(1); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            100% { transform: translate(5%, 10%) scale(1.1); border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(15, 32, 39, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1px;
+        }
+
+        .logo-drop {
+            width: 20px; height: 20px;
+            background: var(--fresh-green);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+        }
+
+        .nav-links { display: flex; gap: 30px; font-weight: 600; font-size: 0.9rem; }
+        .nav-links a { text-decoration: none; color: #CBD5E1; transition: color 0.3s; text-transform: uppercase; }
+        .nav-links a:hover { color: var(--fresh-green); }
+
+        /* --- HERO SECTION --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 60px;
+            position: relative;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--fresh-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #E2E8F0;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-liquid {
+            display: inline-block;
+            background: var(--fresh-green);
+            color: var(--white);
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            border: none;
+        }
+
+        .btn-liquid:hover {
+            background: #059669;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
+        }
+
+        /* --- WHOLESALE DIVISIONS --- */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--water-deep);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .trade-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(15, 32, 39, 0.05);
+            transition: transform 0.3s;
+            border: 1px solid rgba(15, 32, 39, 0.05);
+        }
+
+        .trade-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card-icon {
+            width: 60px; height: 60px;
+            background: var(--bg-light);
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--water-light);
+        }
+
+        .trade-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--water-deep);
+        }
+
+        .trade-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* --- B2B APP PROMO (CRITICAL FOR GOOGLE PLAY CONSOLE) --- */
+        .app-promo {
+            background: var(--white);
+            border-radius: 40px;
+            padding: 80px 5%;
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(15, 32, 39, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-promo::before {
+            content: '';
+            position: absolute;
+            right: -100px; bottom: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .app-text h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--water-deep);
+        }
+
+        .app-list { list-style: none; margin: 30px 0; }
+        .app-list li {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        .app-list li::before {
+            content: '✓';
+            color: var(--white);
+            background: var(--water-light);
+            font-weight: bold;
+            width: 24px; height: 24px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            font-size: 0.8rem;
+        }
+
+        /* CSS Phone Mockup - Grocery Trade */
+        .trade-phone {
+            width: 100%;
+            max-width: 320px;
+            height: 600px;
+            margin: 0 auto;
+            background: #F1F5F9;
+            border: 10px solid var(--water-deep);
+            border-radius: 36px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 25px;
+            background: var(--water-deep);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            z-index: 10;
+        }
+
+        .phone-ui {
+            padding: 50px 15px 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ui-header {
+            text-align: center;
+            font-weight: bold;
+            color: var(--water-deep);
+            font-family: var(--font-display);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .ui-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .ui-icon-box {
+            width: 40px; height: 40px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .ui-btn {
+            margin-top: auto;
+            background: var(--fresh-green);
+            color: var(--white);
+            text-align: center;
+            padding: 15px;
+            border-radius: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* --- VERIFICATION DATA (EXACT D&B MATCH) --- */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .data-panel {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(15, 32, 39, 0.05);
+            border-top: 5px solid var(--water-light);
+        }
+
+        .data-row {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--bg-light);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--water-light);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .data-value {
+            font-size: 1.05rem;
+            color: var(--water-deep);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Forms */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            background: var(--bg-light);
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--fresh-green);
+            background: var(--white);
+        }
+
+        .btn-submit {
+            background: var(--water-deep);
+            color: var(--white);
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: var(--font-display);
+        }
+
+        .btn-submit:hover { background: var(--water-light); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--water-deep);
+            color: var(--white);
+            padding: 80px 5% 40px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: var(--fresh-green);
+            margin-bottom: 20px;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: #CBD5E1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--white); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #94A3B8;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 992px) {
+            .app-promo, .registry-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            header { padding-top: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fluid-bg">
+        <div class="liquid-blob blob-1"></div>
+        <div class="liquid-blob blob-2"></div>
+    </div>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-drop"></div>
+            N.C. BEVERAGE & FOOD
+        </div>
+        <div class="nav-links">
+            <a href="#divisions">Wholesale Divisions</a>
+            <a href="#app">B2B Trade App</a>
+            <a href="#registry">Corporate Registry</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <div class="pill-tag">Merchant Wholesalers & Logistics</div>
+            <h1>Supplying the Future of <br>Food & Beverage.</h1>
+            <p>N.C. BEVERAGE & FOOD EOOD is a premier distributor of groceries and nondurable goods in Sofia, Bulgaria. We connect quality producers with the hospitality and retail sectors through digital supply chains.</p>
+            <a href="#app" class="btn-liquid">Access Wholesale Portal</a>
+        </div>
+    </header>
+
+    <section id="divisions" class="section">
+        <div class="section-header">
+            <h2>Core Trade Operations</h2>
+        </div>
+        <div class="grid-cards">
+            <div class="trade-card">
+                <div class="card-icon">🛒</div>
+                <h3>Groceries, General Line</h3>
+                <p>Acting as primary Grocery and Related Product Merchant Wholesalers, we supply supermarkets and restaurants with fresh, frozen, and packaged food commodities.</p>
+            </div>
+            <div class="trade-card">
+                <div class="card-icon">🍾</div>
+                <h3>Beverage Distribution</h3>
+                <p>Maintaining extensive catalogs of liquid commodities, ensuring safe and compliant distribution of bottled goods to the HoReCa (Hotel, Restaurant, Cafe) sector.</p>
+            </div>
+            <div class="trade-card">
+                <div class="card-icon">📦</div>
+                <h3>Nondurable Goods</h3>
+                <p>As authorized Merchant Wholesalers of Nondurable Goods, we manage high-turnover inventory networks, ensuring rapid fulfillment for regional retail partners.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="app" class="section" style="padding-top: 0;">
+        <div class="app-promo">
+            <div class="app-text">
+                <div class="pill-tag" style="background: rgba(15, 32, 39, 0.1); color: var(--water-deep); border-color: var(--water-deep);">Google Play Publisher</div>
+                <h2>NCBF B2B Trade App</h2>
+                <p style="font-size: 1.15rem; font-weight: 500; color: var(--text-dark);">
+                    To modernize the wholesale ordering process, <strong>N.C. BEVERAGE & FOOD EOOD has published a dedicated mobile ordering portal.</strong>
+                </p>
+                <p style="margin-top: 15px; color: var(--text-muted);">
+                    The NCBF Trade app replaces traditional phone ordering. Restaurant managers and retail buyers can browse our live grocery catalog, scan barcodes for re-ordering, and track delivery trucks in real-time.
+                </p>
+                
+                <ul class="app-list">
+                    <li>Live Wholesale Catalog for Groceries & Beverages.</li>
+                    <li>One-click reordering for regular HoReCa clients.</li>
+                    <li>Digital Invoicing and supply chain tracking.</li>
+                    <li>Instant push notifications for fresh stock arrivals.</li>
+                </ul>
+            </div>
+            
+            <div class="trade-phone">
+                <div class="phone-notch"></div>
+                <div class="phone-ui">
+                    <div class="ui-header">NCBF WHOLESALE</div>
+                    
+                    <div class="ui-item">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <div class="ui-icon-box">☕</div>
+                            <div>
+                                <strong style="color: var(--water-deep); font-size: 0.9rem;">Espresso Beans (10kg)</strong><br>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Beverage Division</span>
+                            </div>
+                        </div>
+                        <strong style="color: var(--fresh-green);">+Add</strong>
+                    </div>
+
+                    <div class="ui-item">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <div class="ui-icon-box" style="background: rgba(15, 32, 39, 0.1);">🥩</div>
+                            <div>
+                                <strong style="color: var(--water-deep); font-size: 0.9rem;">Cured Meats Bulk</strong><br>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Grocery Division</span>
+                            </div>
+                        </div>
+                        <strong style="color: var(--fresh-green);">+Add</strong>
+                    </div>
+
+                    <div class="ui-item" style="border: 1px dashed var(--water-light); background: transparent; box-shadow: none; justify-content: center; color: var(--water-light); font-size: 0.8rem; font-weight: bold;">
+                        SCAN BARCODE
+                    </div>
+
+                    <div class="ui-btn">Checkout Order</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registry" class="section">
+        <div class="section-header">
+            <h2>Corporate Database</h2>
+        </div>
+        <div class="registry-grid">
+            
+            <div class="data-panel">
+                <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--water-deep); margin-bottom: 30px;">Entity Verification</h3>
+                
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">N.C. BEVERAGE & FOOD EOOD</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Key Principal</span>
+                    <span class="data-value">ANTONIO VAKKA</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification</span>
+                    <span class="data-value" style="font-size: 0.95rem;">
+                        Grocery and Related Product Merchant Wholesalers<br>
+                        Merchant Wholesalers, Nondurable Goods<br>
+                        Wholesale Trade<br>
+                        Groceries, general line
+                    </span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Registered Headquarters</span>
+                    <span class="data-value" style="font-size: 0.95rem;">
+                        40 Solunska str. Triaditsa Distr. Sofia<br>
+                        Stolichna, 1000<br>
+                        Bulgaria
+                    </span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Official IT & Support Comms</span>
+                    <span class="data-value" style="color: var(--fresh-green);">info@ncbeveragefood.cloud</span>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="font-family: var(--font-display); font-size: 2rem; color: var(--water-deep); margin-bottom: 20px;">B2B Registration</h3>
+                <p style="color: var(--text-muted); margin-bottom: 40px;">Request access to the NCBF Wholesale Mobile App or submit a general supply inquiry for your commercial enterprise.</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Company Name / Restaurant ID" required>
+                    <input type="email" placeholder="Corporate Email Address" required>
+                    <textarea placeholder="Describe your wholesale needs or tech support query..." rows="4" required></textarea>
+                    <button type="submit" class="btn-submit">Submit Request</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-drop" style="box-shadow: none;"></div>
+                    N.C. BEVERAGE & FOOD
+                </div>
+                <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6;">Delivering quality groceries and beverages across Bulgaria through reliable wholesale networks and modern digital solutions.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>App Policies</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Info</a></li>
+                    <li><a href="#">Report App Sync Error</a></li>
+                    <li><a href="#" style="color: var(--white); font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">Camera Permissions (Barcode)</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Wholesale Trade Terms</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Food Safety Compliance</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 N.C. BEVERAGE & FOOD EOOD. Registered in Bulgaria. All wholesale operations verified.
+        </div>
+    </footer>
+
+</body>
+</html>
